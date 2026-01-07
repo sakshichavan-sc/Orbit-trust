@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+ * ORBIT-ID DESIGN SYSTEM
+ * ======================
+ * A space-themed design for satellite identity verification
+ * 
+ * COLOR PHILOSOPHY:
+ * - Deep space blacks and navy blues for backgrounds
+ * - Cyan/teal for primary actions (tech/digital feel)
+ * - Warm amber for warnings and important highlights
+ * - Green for verified/success states
+ * - Red for errors and revoked states
+ */
+
+@layer base {
+  :root {
+    /* 
+     * BACKGROUND COLORS
+     * Main app uses deep space black, cards slightly lighter
+     */
+    --background: 222 47% 6%;           /* Deep space black */
+    --foreground: 210 40% 96%;          /* Off-white text */
+
+    --card: 222 47% 9%;                 /* Slightly lighter for cards */
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 96%;
+
+    /* 
+     * PRIMARY COLOR: Cyan/Teal
+     * Used for main actions, links, active states
+     * Represents technology, communication, trust
+     */
+    --primary: 186 100% 50%;            /* Bright cyan */
+    --primary-foreground: 222 47% 6%;   /* Dark text on primary */
+
+    /* 
+     * SECONDARY: Muted blue-gray
+     * For secondary buttons, less important actions
+     */
+    --secondary: 215 25% 20%;
+    --secondary-foreground: 210 40% 90%;
+
+    /* 
+     * MUTED: Subtle backgrounds and disabled states
+     */
+    --muted: 215 25% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    /* 
+     * ACCENT: Amber/Gold
+     * For highlights, warnings, important callouts
+     * Represents satellites, sun, orbital paths
+     */
+    --accent: 38 100% 55%;              /* Warm amber */
+    --accent-foreground: 222 47% 6%;
+
+    /* 
+     * DESTRUCTIVE: Error states
+     */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* 
+     * SUCCESS: Verified states
+     */
+    --success: 142 71% 45%;
+    --success-foreground: 222 47% 6%;
+
+    /* 
+     * ORBITAL: Special color for orbital elements
+     */
+    --orbital: 270 60% 60%;             /* Purple for orbital paths */
+    --orbital-foreground: 210 40% 98%;
+
+    /* 
+     * UI ELEMENTS
+     */
+    --border: 215 25% 20%;
+    --input: 215 25% 15%;
+    --ring: 186 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar - matches space theme */
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 186 100% 50%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 215 25% 15%;
+    --sidebar-accent-foreground: 210 40% 90%;
+    --sidebar-border: 215 25% 18%;
+    --sidebar-ring: 186 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Custom scrollbar for space theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+/* 
+ * CUSTOM UTILITIES
+ * ================
+ * Reusable patterns for the ORBIT-ID interface
+ */
+
+@layer utilities {
+  /* Glowing border effect for important elements */
+  .glow-border {
+    box-shadow: 
+      0 0 0 1px hsl(var(--primary) / 0.3),
+      0 0 20px -5px hsl(var(--primary) / 0.4);
+  }
+
+  /* Success glow for verified items */
+  .glow-success {
+    box-shadow: 
+      0 0 0 1px hsl(var(--success) / 0.3),
+      0 0 20px -5px hsl(var(--success) / 0.4);
+  }
+
+  /* Error glow for revoked items */
+  .glow-error {
+    box-shadow: 
+      0 0 0 1px hsl(var(--destructive) / 0.3),
+      0 0 20px -5px hsl(var(--destructive) / 0.4);
+  }
+
+  /* Orbital animation for loading states */
+  .animate-orbit {
+    animation: orbit 3s linear infinite;
+  }
+
+  /* Pulse animation for active satellites */
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Floating animation for hero elements */
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* Star twinkle effect */
+  .animate-twinkle {
+    animation: twinkle 3s ease-in-out infinite;
+  }
+
+  /* Gradient text for headings */
+  .text-gradient {
+    background: linear-gradient(
+      135deg, 
+      hsl(var(--primary)) 0%, 
+      hsl(var(--accent)) 50%,
+      hsl(var(--primary)) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Space card with subtle gradient */
+  .space-card {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--card)) 0%,
+      hsl(222 47% 7%) 100%
+    );
+  }
+
+  /* Grid pattern overlay */
+  .grid-pattern {
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+}
+
+/* 
+ * KEYFRAME ANIMATIONS
+ * ===================
+ */
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(10px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(10px) rotate(-360deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.5);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 30px -3px hsl(var(--primary) / 0.7);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Star field background effect */
+.stars-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.stars-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, hsl(var(--foreground) / 0.3), transparent),
+    radial-gradient(2px 2px at 40px 70px, hsl(var(--foreground) / 0.2), transparent),
+    radial-gradient(1px 1px at 90px 40px, hsl(var(--foreground) / 0.4), transparent),
+    radial-gradient(2px 2px at 130px 80px, hsl(var(--foreground) / 0.2), transparent),
+    radial-gradient(1px 1px at 160px 120px, hsl(var(--foreground) / 0.3), transparent),
+    radial-gradient(2px 2px at 200px 50px, hsl(var(--primary) / 0.3), transparent),
+    radial-gradient(1px 1px at 250px 100px, hsl(var(--foreground) / 0.2), transparent),
+    radial-gradient(2px 2px at 300px 30px, hsl(var(--foreground) / 0.3), transparent);
+  background-repeat: repeat;
+  background-size: 350px 150px;
+  pointer-events: none;
+  z-index: 0;
+}
